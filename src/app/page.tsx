@@ -40,8 +40,8 @@ export default function Home() {
               strokeLinejoin="round"
               className="w-6 h-6"
             >
-              <circle cx="8" cy="14" r="5" />
-              <circle cx="16" cy="10" r="5" />
+              <circle cx="9" cy="12" r="5" />
+              <circle cx="15" cy="12" r="5" />
             </svg>
           </div>
           <div>
@@ -68,21 +68,6 @@ export default function Home() {
         <div className="absolute bottom-1/4 -right-12 w-64 h-64 bg-secondary/5 rounded-full blur-3xl" />
 
         <div className="w-full h-full max-w-4xl relative z-10 flex flex-col">
-          <div className="mb-6 flex items-center justify-between px-4">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2"
-            >
-              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-muted-foreground">Live Motion Preview</span>
-            </motion.div>
-            <div className="flex gap-2">
-               <span className="text-xs text-muted-foreground bg-white/50 px-2 py-1 rounded-md border">Card View</span>
-               <span className="text-xs text-muted-foreground/40 px-2 py-1 rounded-md border border-dashed">Web View</span>
-            </div>
-          </div>
-
           <motion.div
             key="invitation-preview"
             initial={{ opacity: 0, scale: 0.95 }}
