@@ -40,10 +40,11 @@ export default function Home() {
               strokeLinejoin="round"
               className="w-6 h-6"
             >
-              <path d="M9 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
-              <path d="M15 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
-              <path d="M14 15a4 4 0 1 0-8 0a4 4 0 0 0 8 0Z" />
-              <path d="M18 15a4 4 0 1 0-8 0a4 4 0 0 0 8 0Z" />
+              <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+              <path d="M8 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+              <path d="M12 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+              <path d="M10 10c0-1.1.9-2 2-2s2 .9 2 2" />
+              <path d="M10 14c0 1.1.9 2 2 2s2-.9 2-2" />
             </svg>
           </div>
           <div>
@@ -54,7 +55,7 @@ export default function Home() {
         <InvitationForm data={eventData} onChange={handleDataChange} />
 
         <footer className="mt-12 pt-8 border-t border-muted text-center text-xs text-muted-foreground pb-8">
-          <p>© 2024 Baraat Ceremony - Elegant Memories</p>
+          <p>- Elegant Memories</p>
           <p className="mt-2">A celebration of love and togetherness.</p>
         </footer>
       </section>
