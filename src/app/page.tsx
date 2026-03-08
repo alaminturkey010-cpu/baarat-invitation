@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
-    eventName: 'Baraat of Areeba Amin & Noorullah Malik',
+    eventName: 'Areeba Amin & Noorullah Malik',
     date: '22 March 2026',
     time: '6:00 PM',
     location: '62 B Block Khayaban e Amin',
