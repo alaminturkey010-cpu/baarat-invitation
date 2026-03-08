@@ -3,6 +3,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { User, Phone } from "lucide-react";
+import { motion } from "framer-motion";
 
 export type EventData = {
   eventName: string;
@@ -28,6 +29,21 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
     { name: "Kashif Iqbal", id: 3 },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 }
+  };
+
   return (
     <div className="space-y-6">
       <Card className="border-none shadow-xl bg-white/50 backdrop-blur-sm">
@@ -35,11 +51,18 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
           <CardTitle className="font-headline text-xl text-primary uppercase tracking-tight">Contacts</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-3">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="space-y-3"
+          >
             {contacts.map((contact) => (
-              <div 
+              <motion.div 
                 key={contact.id} 
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-primary/5 shadow-sm"
+                variants={itemVariants}
+                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-primary/5 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
                   {contact.id}
@@ -54,9 +77,9 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
                     Contact Person
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </CardContent>
       </Card>
     </div>
