@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "invitation-hero",
+      "description": "Elegant floral background for digital invitation",
+      "imageUrl": "https://picsum.photos/seed/invitation1/1200/800",
+      "imageHint": "elegant flowers"
+    },
+    {
+      "id": "event-pattern",
+      "description": "Soft abstract pattern for card texture",
+      "imageUrl": "https://picsum.photos/seed/pattern/800/800",
+      "imageHint": "abstract texture"
+    }
+  ]
 }
