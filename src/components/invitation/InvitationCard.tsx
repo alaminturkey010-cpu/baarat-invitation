@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -19,8 +18,8 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ data }) => {
   const toggleFlip = () => setIsFlipped(!isFlipped);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full h-full max-w-2xl mx-auto perspective-1000 p-4 md:p-8">
-      <div className="relative w-full aspect-[4/5] md:aspect-[3/4] max-h-[80vh]">
+    <div className="flex flex-col items-center justify-center w-full h-full max-w-md mx-auto perspective-1000 p-4 md:p-8">
+      <div className="relative w-full aspect-[9/16] max-h-[85vh] shadow-2xl rounded-[3rem]">
         <motion.div
           className="w-full h-full relative"
           style={{ transformStyle: 'preserve-3d' }}
