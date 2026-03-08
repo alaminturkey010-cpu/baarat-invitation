@@ -11,7 +11,7 @@ export default function Home() {
     eventName: 'Baraat Ceremony',
     date: '2024-12-25',
     time: '18:00',
-    location: 'Classic Marquee, Main Boulevard',
+    location: '62 B Block Khayaban e Amin',
     description: 'We request the honor of your presence at the wedding ceremony of our beloved children.',
     contactName: '',
     contactEmail: '',
@@ -40,8 +40,9 @@ export default function Home() {
               strokeLinejoin="round"
               className="w-6 h-6"
             >
-              <circle cx="9" cy="12" r="5" />
-              <circle cx="15" cy="12" r="5" />
+              <path d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" />
+              <path d="M19 12a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" />
+              <path d="M7 12a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" />
             </svg>
           </div>
           <div>
