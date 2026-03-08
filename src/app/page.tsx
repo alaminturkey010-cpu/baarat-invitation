@@ -5,6 +5,7 @@ import { InvitationForm, EventData } from "@/components/invitation/InvitationFor
 import { InvitationCard } from "@/components/invitation/InvitationCard";
 import { Toaster } from "@/components/ui/toaster";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
@@ -24,65 +25,77 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-background flex flex-col md:flex-row overflow-hidden">
-      {/* Left Panel: Creation Form */}
-      <section className="w-full md:w-[400px] lg:w-[450px] p-6 bg-white shadow-2xl z-20 overflow-y-auto max-h-screen custom-scrollbar border-r border-primary/5">
-        <header className="mb-8 flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-6 h-6"
-            >
-              <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
-              <path d="M8 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
-              <path d="M12 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
-              <path d="M10 10c0-1.1.9-2 2-2s2 .9 2 2" />
-              <path d="M10 14c0 1.1.9 2 2 2s2-.9 2-2" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="text-2xl font-headline text-primary">Baraat Invitation</h1>
-          </div>
-        </header>
-
-        <InvitationForm data={eventData} onChange={handleDataChange} />
-
-        <footer className="mt-12 pt-8 border-t border-muted text-center text-xs text-muted-foreground pb-8">
-          <p>- Elegant Memories</p>
-          <p className="mt-2">A celebration of love and togetherness.</p>
-        </footer>
-      </section>
-
-      {/* Right Panel: Live Motion Preview */}
-      <section className="flex-1 relative flex items-center justify-center p-6 md:p-12 bg-background pattern-dots">
+    <main className="min-h-screen bg-background flex flex-col overflow-x-hidden selection:bg-primary/10">
+      {/* Page 1: Live Motion Preview (Full Height) */}
+      <section className="h-screen sticky top-0 flex items-center justify-center p-6 md:p-12 bg-background pattern-dots overflow-hidden">
         {/* Background decorative elements */}
-        <div className="absolute top-0 right-0 p-12 opacity-10 select-none pointer-events-none hidden lg:block">
+        <div className="absolute top-0 right-0 p-12 opacity-5 select-none pointer-events-none hidden lg:block">
           <div className="text-[12rem] font-headline text-primary -rotate-12 transform">Invitation</div>
         </div>
         
         <div className="absolute top-1/4 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-12 w-64 h-64 bg-secondary/5 rounded-full blur-3xl" />
 
-        <div className="w-full h-full max-w-4xl relative z-10 flex flex-col">
+        <div className="w-full h-full max-w-4xl relative z-10 flex flex-col items-center justify-center">
           <motion.div
             key="invitation-preview"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex-1 flex items-center justify-center"
+            className="flex-1 flex items-center justify-center w-full"
           >
             <InvitationCard data={eventData} />
           </motion.div>
 
-          <div className="mt-8 text-center text-muted-foreground/60 text-sm italic">
-            Tap the button to switch between invitation details and the location map.
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 1, repeat: Infinity, repeatType: "reverse" }}
+            className="absolute bottom-8 flex flex-col items-center gap-2 text-primary/60 cursor-default"
+          >
+            <span className="text-xs font-medium tracking-widest uppercase">Scroll for Details</span>
+            <ChevronDown className="w-5 h-5" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Page 2: Creation Form & Details (Appears on Scroll) */}
+      <section className="relative min-h-screen w-full bg-white shadow-[0_-20px_50px_rgba(0,0,0,0.1)] z-20 border-t border-primary/5 flex justify-center py-16 md:py-24">
+        <div className="w-full max-w-2xl px-6 flex flex-col">
+          <header className="mb-12 flex items-center justify-center gap-4 text-center">
+            <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl rotate-3">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+                <path d="M8 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+                <path d="M12 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+                <path d="M10 10c0-1.1.9-2 2-2s2 .9 2 2" />
+                <path d="M10 14c0 1.1.9 2 2 2s2-.9 2-2" />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-3xl font-headline text-primary">Baraat Invitation</h1>
+              <p className="text-sm text-muted-foreground mt-1 tracking-wide">Event Details & Contacts</p>
+            </div>
+          </header>
+
+          <div className="flex-1">
+            <InvitationForm data={eventData} onChange={handleDataChange} />
           </div>
+
+          <footer className="mt-20 pt-10 border-t border-muted text-center text-xs text-muted-foreground pb-8">
+            <p className="font-medium tracking-widest uppercase opacity-80">- Elegant Memories</p>
+            <p className="mt-3 leading-relaxed max-w-xs mx-auto">
+              A celebration of love and togetherness. We look forward to seeing you.
+            </p>
+          </footer>
         </div>
       </section>
 
@@ -103,7 +116,7 @@ export default function Home() {
           background: hsl(var(--primary) / 0.4);
         }
         .pattern-dots {
-          background-image: radial-gradient(hsl(var(--primary)) 0.5px, transparent 0.5px);
+          background-image: radial-gradient(hsl(var(--primary) / 0.1) 0.5px, transparent 0.5px);
           background-size: 24px 24px;
         }
       `}</style>
