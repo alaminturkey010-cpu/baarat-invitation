@@ -34,7 +34,6 @@ export default function Home() {
           </div>
           <div>
             <h1 className="text-2xl font-headline text-primary">Baraat Invitation</h1>
-            <p className="text-xs text-muted-foreground uppercase tracking-widest font-medium">Digital Card Studio</p>
           </div>
         </header>
 
