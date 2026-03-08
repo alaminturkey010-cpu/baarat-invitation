@@ -36,12 +36,12 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="w-full mb-8"
+          className="w-full mb-8 flex flex-col items-center"
         >
           <span className="text-primary font-medium tracking-[0.2em] uppercase text-[10px] mb-4 block">
             You are invited to the Baraat of
           </span>
-          <h1 className="font-headline text-3xl text-primary mb-6 leading-tight">
+          <h1 className="font-headline text-3xl text-primary mb-6 leading-tight font-bold">
             {data.eventName || "Areeba & Noorullah"}
           </h1>
         </motion.div>
