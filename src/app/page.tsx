@@ -4,9 +4,10 @@
 import React, { useState } from 'react';
 import { InvitationForm, EventData } from "@/components/invitation/InvitationForm";
 import { InvitationCard } from "@/components/invitation/InvitationCard";
+import { LocationMap } from "@/components/invitation/LocationMap";
 import { Toaster } from "@/components/ui/toaster";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
@@ -62,30 +63,26 @@ export default function Home() {
         <section className="relative min-h-screen w-full bg-white shadow-[0_-30px_60px_rgba(0,0,0,0.05)] z-20 border-t border-primary/5 flex flex-col py-16 px-6">
           <header className="mb-12 flex items-center justify-center gap-4 text-center">
             <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl rotate-3">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
-                <path d="M8 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
-                <path d="M12 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
-                <path d="M10 10c0-1.1.9-2 2-2s2 .9 2 2" />
-                <path d="M10 14c0 1.1.9 2 2 2s2-.9 2-2" />
-              </svg>
+              <MapPin className="w-6 h-6" />
             </div>
             <div className="text-left">
-              <h1 className="text-2xl font-headline text-primary font-bold">Event Details</h1>
-              <p className="text-[10px] text-muted-foreground mt-1 tracking-widest uppercase font-medium">Invitation Settings</p>
+              <h1 className="text-2xl font-headline text-primary font-bold">Venue Location</h1>
+              <p className="text-[10px] text-muted-foreground mt-1 tracking-widest uppercase font-medium">Map & Directions</p>
             </div>
           </header>
 
-          <div className="flex-1">
+          <div className="flex-1 space-y-8">
+            <div className="w-full aspect-video rounded-3xl overflow-hidden shadow-lg border border-primary/10">
+              <LocationMap address={eventData.location} />
+            </div>
+            
+            <div className="p-6 bg-primary/5 rounded-3xl border border-primary/10">
+              <h3 className="font-headline text-lg text-primary mb-2">Address</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {eventData.location}
+              </p>
+            </div>
+
             <InvitationForm data={eventData} onChange={handleDataChange} />
           </div>
 
