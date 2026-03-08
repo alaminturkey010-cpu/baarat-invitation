@@ -4,10 +4,9 @@
 import React, { useState } from 'react';
 import { InvitationForm, EventData } from "@/components/invitation/InvitationForm";
 import { InvitationCard } from "@/components/invitation/InvitationCard";
-import { LocationMap } from "@/components/invitation/LocationMap";
 import { Toaster } from "@/components/ui/toaster";
 import { motion } from "framer-motion";
-import { ChevronDown, MapPin } from "lucide-react";
+import { ChevronDown, Users } from "lucide-react";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
@@ -69,43 +68,20 @@ export default function Home() {
             className="mb-12 flex items-center justify-center gap-4 text-center"
           >
             <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl rotate-3">
-              <MapPin className="w-6 h-6" />
+              <Users className="w-6 h-6" />
             </div>
             <div className="text-left">
-              <h1 className="text-2xl font-headline text-primary font-bold">Venue Location</h1>
-              <p className="text-[10px] text-muted-foreground mt-1 tracking-widest uppercase font-medium">Map & Directions</p>
+              <h1 className="text-2xl font-headline text-primary font-bold">Event Details</h1>
+              <p className="text-[10px] text-muted-foreground mt-1 tracking-widest uppercase font-medium">Contact Information</p>
             </div>
           </motion.header>
 
           <div className="flex-1 space-y-8">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="w-full aspect-video rounded-3xl overflow-hidden shadow-lg border border-primary/10"
-            >
-              <LocationMap address={eventData.location} />
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="p-6 bg-primary/5 rounded-3xl border border-primary/10"
-            >
-              <h3 className="font-headline text-lg text-primary mb-2">Address</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {eventData.location}
-              </p>
-            </motion.div>
-
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
               <InvitationForm data={eventData} onChange={handleDataChange} />
             </motion.div>
@@ -115,7 +91,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.8 }}
+            transition={{ duration: 1, delay: 0.4 }}
             className="mt-20 pt-10 border-t border-muted text-center text-[10px] text-muted-foreground pb-8"
           >
             <p className="font-bold tracking-[0.3em] uppercase opacity-70">- Elegant Memories</p>
