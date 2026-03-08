@@ -57,9 +57,6 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-center text-muted-foreground italic px-4">
-            These contacts are listed as the primary RSVPs for your event.
-          </p>
         </CardContent>
       </Card>
     </div>
