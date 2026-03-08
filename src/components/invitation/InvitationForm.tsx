@@ -2,9 +2,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { User, Mail } from "lucide-react";
+import { User, Phone } from "lucide-react";
 
 export type EventData = {
   eventName: string;
@@ -24,6 +22,12 @@ interface InvitationFormProps {
 }
 
 export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }) => {
+  const contacts = [
+    { name: "Mubashi Iqbal", id: 1 },
+    { name: "Mashood Amin", id: 2 },
+    { name: "Kashif Ibal", id: 3 },
+  ];
+
   return (
     <div className="space-y-6">
       <Card className="border-none shadow-xl bg-white/50 backdrop-blur-sm">
@@ -31,29 +35,31 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
           <CardTitle className="font-headline text-xl text-primary uppercase tracking-tight">Contacts</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="contactName" className="flex items-center gap-2">
-              <User className="w-4 h-4 text-primary" /> Name
-            </Label>
-            <Input
-              id="contactName"
-              placeholder="The Host"
-              value={data.contactName}
-              onChange={(e) => onChange({ contactName: e.target.value })}
-            />
+          <div className="space-y-3">
+            {contacts.map((contact) => (
+              <div 
+                key={contact.id} 
+                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-primary/5 shadow-sm"
+              >
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                  {contact.id}
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold text-foreground flex items-center gap-2">
+                    <User className="w-3.5 h-3.5 text-primary" />
+                    {contact.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
+                    <Phone className="w-3 h-3" />
+                    Contact Person
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="contactEmail" className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-primary" /> Email
-            </Label>
-            <Input
-              id="contactEmail"
-              type="email"
-              placeholder="rsvp@example.com"
-              value={data.contactEmail}
-              onChange={(e) => onChange({ contactEmail: e.target.value })}
-            />
-          </div>
+          <p className="text-[10px] text-center text-muted-foreground italic px-4">
+            These contacts are listed as the primary RSVPs for your event.
+          </p>
         </CardContent>
       </Card>
     </div>

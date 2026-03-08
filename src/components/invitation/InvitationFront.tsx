@@ -1,10 +1,9 @@
-
 "use client";
 
 import React from 'react';
 import { motion } from 'framer-motion';
 import { EventData } from "./InvitationForm";
-import { Calendar, Clock, MapPin, Mail, User } from "lucide-react";
+import { Calendar, Clock, MapPin, User } from "lucide-react";
 import Image from 'next/image';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -14,6 +13,12 @@ interface InvitationFrontProps {
 
 export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
   const heroImage = PlaceHolderImages.find(img => img.id === 'invitation-hero');
+  
+  const rsvpContacts = [
+    "Mubashi Iqbal",
+    "Mashood Amin",
+    "Kashif Ibal"
+  ];
 
   return (
     <div className="w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-primary/10">
@@ -63,37 +68,33 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="prose prose-sm max-w-none text-muted-foreground mb-8 line-clamp-4 italic"
+          className="prose prose-sm max-w-none text-muted-foreground mb-8 line-clamp-3 italic"
         >
-          {data.description || "Start creating your invitation on the left to see the preview here!"}
+          {data.description || "Join us for an unforgettable gathering with family and friends."}
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.8 }}
-          className="mt-auto w-full pt-8 border-t border-muted/30 grid grid-cols-2 gap-4 text-left"
+          className="mt-auto w-full pt-6 border-t border-muted/30 grid grid-cols-2 gap-4 text-left"
         >
           <div>
-            <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-2">Location</span>
-            <div className="flex items-start gap-2 text-sm font-medium text-foreground">
-              <MapPin className="w-4 h-4 mt-0.5 text-secondary shrink-0" />
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">Location</span>
+            <div className="flex items-start gap-2 text-xs font-medium text-foreground">
+              <MapPin className="w-3.5 h-3.5 mt-0.5 text-secondary shrink-0" />
               <span>{data.location || "TBA"}</span>
             </div>
           </div>
           <div>
-            <span className="text-xs uppercase tracking-widest text-muted-foreground block mb-2">RSVP to</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">RSVP Contacts</span>
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-                <User className="w-4 h-4 text-secondary shrink-0" />
-                <span>{data.contactName || "Host Name"}</span>
-              </div>
-              {data.contactEmail && (
-                <div className="flex items-center gap-2 text-xs text-muted-foreground ml-6">
-                  <Mail className="w-3 h-3" />
-                  <span>{data.contactEmail}</span>
+              {rsvpContacts.map((name, i) => (
+                <div key={i} className="flex items-center gap-2 text-[11px] font-medium text-foreground">
+                  <User className="w-3 h-3 text-secondary shrink-0" />
+                  <span>{name}</span>
                 </div>
-              )}
+              ))}
             </div>
           </div>
         </motion.div>
