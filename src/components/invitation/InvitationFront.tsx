@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { EventData } from "./InvitationForm";
-import { Calendar, Clock, MapPin, User } from "lucide-react";
+import { Calendar, Clock, MapPin } from "lucide-react";
 import Image from 'next/image';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -14,12 +14,6 @@ interface InvitationFrontProps {
 export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
   const heroImage = PlaceHolderImages.find(img => img.id === 'invitation-hero');
   
-  const rsvpContacts = [
-    "Mubashir Iqbal",
-    "Mashood Amin",
-    "Kashif Iqbal"
-  ];
-
   return (
     <div className="w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-primary/10">
       <div className="relative h-2/5 w-full">
@@ -77,25 +71,12 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.8 }}
-          className="mt-auto w-full pt-6 border-t border-muted/30 grid grid-cols-2 gap-4 text-left"
+          className="mt-auto w-full pt-6 border-t border-muted/30 flex flex-col items-center"
         >
-          <div>
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">Location</span>
-            <div className="flex items-start gap-2 text-xs font-medium text-foreground">
-              <MapPin className="w-3.5 h-3.5 mt-0.5 text-primary shrink-0" />
-              <span>{data.location || "TBA"}</span>
-            </div>
-          </div>
-          <div>
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">RSVP Contacts</span>
-            <div className="space-y-1">
-              {rsvpContacts.map((name, i) => (
-                <div key={i} className="flex items-center gap-2 text-[11px] font-medium text-foreground">
-                  <User className="w-3 h-3 text-primary shrink-0" />
-                  <span>{name}</span>
-                </div>
-              ))}
-            </div>
+          <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">Location</span>
+          <div className="flex items-center justify-center gap-2 text-sm font-medium text-foreground">
+            <MapPin className="w-4 h-4 text-primary shrink-0" />
+            <span>{data.location || "TBA"}</span>
           </div>
         </motion.div>
       </div>
