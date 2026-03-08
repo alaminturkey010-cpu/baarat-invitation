@@ -12,7 +12,7 @@ export default function Home() {
     date: '2024-12-25',
     time: '18:00',
     location: '62 B Block Khayaban e Amin',
-    description: 'We request the honor of your presence at the wedding ceremony of our beloved children.',
+    description: 'We request the honor of your presence at the wedding ceremony of our beloved daughter.',
     contactName: '',
     contactEmail: '',
     tone: 'elegant',
@@ -40,9 +40,8 @@ export default function Home() {
               strokeLinejoin="round"
               className="w-6 h-6"
             >
-              <path d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" />
-              <path d="M19 12a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" />
-              <path d="M7 12a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3z" />
+              <circle cx="9" cy="12" r="6" />
+              <circle cx="15" cy="12" r="6" />
             </svg>
           </div>
           <div>
