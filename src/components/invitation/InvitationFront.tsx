@@ -15,9 +15,9 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
   const heroImage = PlaceHolderImages.find(img => img.id === 'invitation-hero');
   
   const rsvpContacts = [
-    "Mubashi Iqbal",
+    "Mubashir Iqbal",
     "Mashood Amin",
-    "Kashif Ibal"
+    "Kashif Iqbal"
   ];
 
   return (

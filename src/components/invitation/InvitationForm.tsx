@@ -23,9 +23,9 @@ interface InvitationFormProps {
 
 export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }) => {
   const contacts = [
-    { name: "Mubashi Iqbal", id: 1 },
+    { name: "Mubashir Iqbal", id: 1 },
     { name: "Mashood Amin", id: 2 },
-    { name: "Kashif Ibal", id: 3 },
+    { name: "Kashif Iqbal", id: 3 },
   ];
 
   return (
