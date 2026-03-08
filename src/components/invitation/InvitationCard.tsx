@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -18,9 +19,9 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ data }) => {
   const toggleFlip = () => setIsFlipped(!isFlipped);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full h-full max-w-[400px] mx-auto perspective-1000 p-4">
-      {/* Phone-like container with 9:16 aspect ratio */}
-      <div className="relative w-full aspect-[9/16] shadow-2xl rounded-[3rem] bg-black p-1">
+    <div className="flex flex-col items-center justify-center w-full h-full perspective-1000">
+      {/* Mobile aspect ratio card frame */}
+      <div className="relative w-full aspect-[9/16] shadow-2xl rounded-[3.5rem] bg-black p-[3px]">
         <motion.div
           className="w-full h-full relative"
           style={{ transformStyle: 'preserve-3d' }}
@@ -40,20 +41,20 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ data }) => {
         </motion.div>
       </div>
 
-      <div className="mt-6 flex gap-4">
+      <div className="mt-8">
         <Button
           onClick={toggleFlip}
-          className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 shadow-lg transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
+          className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 py-6 shadow-xl transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3 font-bold text-xs uppercase tracking-widest"
         >
           {isFlipped ? (
             <>
-              <Info className="w-5 h-5" />
-              View Details
+              <Info className="w-4 h-4" />
+              Invitation
             </>
           ) : (
             <>
-              <MapIcon className="w-5 h-5" />
-              View Location
+              <MapIcon className="w-4 h-4" />
+              Map View
             </>
           )}
         </Button>
