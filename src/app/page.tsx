@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { InvitationForm, EventData } from "@/components/invitation/InvitationForm";
 import { InvitationCard } from "@/components/invitation/InvitationCard";
 import { Toaster } from "@/components/ui/toaster";
-import { Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -30,7 +29,20 @@ export default function Home() {
       <section className="w-full md:w-[400px] lg:w-[450px] p-6 bg-white shadow-2xl z-20 overflow-y-auto max-h-screen custom-scrollbar border-r border-primary/5">
         <header className="mb-8 flex items-center gap-3">
           <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg">
-            <Sparkles className="w-6 h-6" />
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-6 h-6"
+            >
+              <circle cx="8" cy="14" r="5" />
+              <circle cx="16" cy="10" r="5" />
+            </svg>
           </div>
           <div>
             <h1 className="text-2xl font-headline text-primary">Baraat Invitation</h1>
