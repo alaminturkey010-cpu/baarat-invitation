@@ -36,9 +36,9 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           transition={{ delay: 0.2 }}
           className="w-full"
         >
-          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to</span>
+          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to the Baraat of</span>
           <h1 className="font-headline text-2xl md:text-3xl lg:text-4xl text-primary mb-6 leading-tight px-2">
-            {data.eventName || "Your Event Name"}
+            {data.eventName || "Areeba & Noorullah"}
           </h1>
         </motion.div>
 
@@ -50,11 +50,11 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
         >
           <div className="flex items-center gap-2">
             <Calendar className="w-5 h-5 text-primary" />
-            <span className="font-medium">{data.date || "Save the Date"}</span>
+            <span className="font-medium">{data.date || "22 March 2026"}</span>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="w-5 h-5 text-primary" />
-            <span className="font-medium">{data.time || "TBA"}</span>
+            <span className="font-medium">{data.time || "6:00 PM"}</span>
           </div>
         </motion.div>
 
@@ -64,7 +64,7 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           transition={{ delay: 0.6 }}
           className="prose prose-sm max-w-none text-muted-foreground mb-8 line-clamp-4 italic"
         >
-          {data.description || "Join us for an unforgettable gathering with family and friends."}
+          {data.description || "We request the honor of your presence at the wedding ceremony of our beloved daughter."}
         </motion.div>
 
         <motion.div
@@ -76,7 +76,7 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">Location</span>
           <div className="flex items-center justify-center gap-2 text-sm font-medium text-foreground">
             <MapPin className="w-4 h-4 text-primary shrink-0" />
-            <span>{data.location || "TBA"}</span>
+            <span>{data.location || "62 B Block Khayaban e Amin"}</span>
           </div>
         </motion.div>
       </div>
