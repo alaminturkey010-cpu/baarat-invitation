@@ -9,11 +9,11 @@ import { motion } from "framer-motion";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
-    eventName: 'Sample Event',
+    eventName: 'Baraat Ceremony',
     date: '2024-12-25',
     time: '18:00',
-    location: '123 Maroon St, Beige City',
-    description: 'Join us for a wonderful evening in a classic setting.',
+    location: 'Classic Marquee, Main Boulevard',
+    description: 'We request the honor of your presence at the wedding ceremony of our beloved children.',
     contactName: '',
     contactEmail: '',
     tone: 'elegant',
@@ -33,7 +33,7 @@ export default function Home() {
             <Sparkles className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-headline text-primary">Event Flow</h1>
+            <h1 className="text-2xl font-headline text-primary">Baraat Invitation</h1>
             <p className="text-xs text-muted-foreground uppercase tracking-widest font-medium">Digital Card Studio</p>
           </div>
         </header>
@@ -41,7 +41,7 @@ export default function Home() {
         <InvitationForm data={eventData} onChange={handleDataChange} />
 
         <footer className="mt-12 pt-8 border-t border-muted text-center text-xs text-muted-foreground pb-8">
-          <p>© 2024 Event Flow Studio</p>
+          <p>© 2024 Baraat Invitation Studio</p>
           <p className="mt-2">Designed for elegance and motion.</p>
         </footer>
       </section>

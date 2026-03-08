@@ -1,9 +1,8 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Event Flow | Elegant Invitations',
+  title: 'Baraat Invitation | Elegant Celebrations',
   description: 'Create and share stunning digital invitations with motion and AI.',
 };
 
