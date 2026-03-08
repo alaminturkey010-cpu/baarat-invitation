@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -46,7 +47,7 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
 
   return (
     <div className="space-y-6">
-      <Card className="border-none shadow-xl bg-white/50 backdrop-blur-sm">
+      <Card className="border-none shadow-xl bg-background/50 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="font-headline text-xl text-primary uppercase tracking-tight">Contacts</CardTitle>
         </CardHeader>
@@ -62,7 +63,7 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
               <motion.div 
                 key={contact.id} 
                 variants={itemVariants}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-primary/5 shadow-sm hover:shadow-md transition-shadow"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-background border border-primary/10 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
                   {contact.id}

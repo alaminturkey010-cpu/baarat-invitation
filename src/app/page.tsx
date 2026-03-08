@@ -59,7 +59,7 @@ export default function Home() {
         </section>
 
         {/* Page 2: Creation Form & Details (Appears on Scroll) */}
-        <section className="relative min-h-screen w-full bg-white shadow-[0_-30px_60px_rgba(0,0,0,0.05)] z-20 border-t border-primary/5 flex flex-col py-16 px-6">
+        <section className="relative min-h-screen w-full bg-background shadow-[0_-30px_60px_rgba(0,0,0,0.05)] z-20 border-t border-primary/5 flex flex-col py-16 px-6">
           <motion.header 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
