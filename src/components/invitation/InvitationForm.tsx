@@ -24,9 +24,9 @@ interface InvitationFormProps {
 
 export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }) => {
   const contacts = [
-    { name: "Mubashir Iqbal", id: 1 },
-    { name: "Mashood Amin", id: 2 },
-    { name: "Kashif Iqbal", id: 3 },
+    { name: "Mubashir Iqbal", id: 1, phone: "0310-3810381" },
+    { name: "Mashood Amin", id: 2, phone: "Contact Person" },
+    { name: "Kashif Iqbal", id: 3, phone: "Contact Person" },
   ];
 
   const containerVariants = {
@@ -74,7 +74,7 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
                   </p>
                   <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
                     <Phone className="w-3 h-3" />
-                    Contact Person
+                    {contact.phone}
                   </p>
                 </div>
               </motion.div>
