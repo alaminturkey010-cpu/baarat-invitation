@@ -36,8 +36,8 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           transition={{ delay: 0.2 }}
           className="w-full"
         >
-          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to the</span>
-          <h1 className="font-headline text-2xl md:text-3xl lg:text-4xl text-primary mb-6 leading-tight whitespace-nowrap overflow-hidden text-ellipsis px-2">
+          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to</span>
+          <h1 className="font-headline text-2xl md:text-3xl lg:text-4xl text-primary mb-6 leading-tight px-2">
             {data.eventName || "Your Event Name"}
           </h1>
         </motion.div>
