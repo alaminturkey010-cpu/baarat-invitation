@@ -1,13 +1,10 @@
 "use client";
 
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import React from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
 import { User, Mail } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 
 export type EventData = {
   eventName: string;
@@ -31,8 +28,7 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
     <div className="space-y-6">
       <Card className="border-none shadow-xl bg-white/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="font-headline text-xl text-primary">Host Contact</CardTitle>
-          <CardDescription>Where should guests reach out?</CardDescription>
+          <CardTitle className="font-headline text-xl text-primary uppercase tracking-tight">Contacts</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
