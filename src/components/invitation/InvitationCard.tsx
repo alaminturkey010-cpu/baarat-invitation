@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, ChevronLeft, Map as MapIcon, Info } from "lucide-react";
+import { motion } from 'framer-motion';
+import { Map as MapIcon, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InvitationFront } from "./InvitationFront";
 import { InvitationBack } from "./InvitationBack";
@@ -18,8 +18,9 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ data }) => {
   const toggleFlip = () => setIsFlipped(!isFlipped);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full h-full max-w-md mx-auto perspective-1000 p-4 md:p-8">
-      <div className="relative w-full aspect-[9/16] max-h-[85vh] shadow-2xl rounded-[3rem]">
+    <div className="flex flex-col items-center justify-center w-full h-full max-w-[400px] mx-auto perspective-1000 p-4">
+      {/* Phone-like container with 9:16 aspect ratio */}
+      <div className="relative w-full aspect-[9/16] shadow-2xl rounded-[3rem] bg-black p-1">
         <motion.div
           className="w-full h-full relative"
           style={{ transformStyle: 'preserve-3d' }}
@@ -39,7 +40,7 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ data }) => {
         </motion.div>
       </div>
 
-      <div className="mt-8 flex gap-4">
+      <div className="mt-6 flex gap-4">
         <Button
           onClick={toggleFlip}
           className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 shadow-lg transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
