@@ -9,8 +9,8 @@ import { motion } from "framer-motion";
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
     eventName: 'Baraat Ceremony',
-    date: '2024-12-25',
-    time: '18:00',
+    date: '22 March 2026',
+    time: '6:00 PM',
     location: '62 B Block Khayaban e Amin',
     description: 'We request the honor of your presence at the wedding ceremony of our beloved daughter.',
     contactName: '',
