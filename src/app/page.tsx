@@ -52,8 +52,8 @@ export default function Home() {
         <InvitationForm data={eventData} onChange={handleDataChange} />
 
         <footer className="mt-12 pt-8 border-t border-muted text-center text-xs text-muted-foreground pb-8">
-          <p>© 2024 Baraat Invitation Studio</p>
-          <p className="mt-2">Designed for elegance and motion.</p>
+          <p>© 2024 Baraat Ceremony - Elegant Memories</p>
+          <p className="mt-2">A celebration of love and togetherness.</p>
         </footer>
       </section>
 
