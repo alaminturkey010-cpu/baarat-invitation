@@ -26,7 +26,7 @@ export const InvitationForm: React.FC<InvitationFormProps> = ({ data, onChange }
   const contacts = [
     { name: "Mubashir Iqbal", id: 1, phone: "0310-3810381" },
     { name: "Mashood Amin", id: 2, phone: "0304-5675555" },
-    { name: "Kashif Iqbal", id: 3, phone: "Contact Person" },
+    { name: "Kashif Iqbal", id: 3, phone: "0300-4104741" },
   ];
 
   const containerVariants = {
