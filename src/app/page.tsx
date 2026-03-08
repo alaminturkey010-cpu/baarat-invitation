@@ -61,7 +61,13 @@ export default function Home() {
 
         {/* Page 2: Creation Form & Details (Appears on Scroll) */}
         <section className="relative min-h-screen w-full bg-white shadow-[0_-30px_60px_rgba(0,0,0,0.05)] z-20 border-t border-primary/5 flex flex-col py-16 px-6">
-          <header className="mb-12 flex items-center justify-center gap-4 text-center">
+          <motion.header 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mb-12 flex items-center justify-center gap-4 text-center"
+          >
             <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl rotate-3">
               <MapPin className="w-6 h-6" />
             </div>
@@ -69,29 +75,54 @@ export default function Home() {
               <h1 className="text-2xl font-headline text-primary font-bold">Venue Location</h1>
               <p className="text-[10px] text-muted-foreground mt-1 tracking-widest uppercase font-medium">Map & Directions</p>
             </div>
-          </header>
+          </motion.header>
 
           <div className="flex-1 space-y-8">
-            <div className="w-full aspect-video rounded-3xl overflow-hidden shadow-lg border border-primary/10">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="w-full aspect-video rounded-3xl overflow-hidden shadow-lg border border-primary/10"
+            >
               <LocationMap address={eventData.location} />
-            </div>
+            </motion.div>
             
-            <div className="p-6 bg-primary/5 rounded-3xl border border-primary/10">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="p-6 bg-primary/5 rounded-3xl border border-primary/10"
+            >
               <h3 className="font-headline text-lg text-primary mb-2">Address</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {eventData.location}
               </p>
-            </div>
+            </motion.div>
 
-            <InvitationForm data={eventData} onChange={handleDataChange} />
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              <InvitationForm data={eventData} onChange={handleDataChange} />
+            </motion.div>
           </div>
 
-          <footer className="mt-20 pt-10 border-t border-muted text-center text-[10px] text-muted-foreground pb-8">
+          <motion.footer 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="mt-20 pt-10 border-t border-muted text-center text-[10px] text-muted-foreground pb-8"
+          >
             <p className="font-bold tracking-[0.3em] uppercase opacity-70">- Elegant Memories</p>
             <p className="mt-3 leading-relaxed max-w-[240px] mx-auto opacity-60">
               A celebration of love and togetherness. We look forward to seeing you.
             </p>
-          </footer>
+          </motion.footer>
         </section>
 
         <Toaster />
