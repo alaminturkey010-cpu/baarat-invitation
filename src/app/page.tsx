@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
-    eventName: 'Baraat Ceremony',
+    eventName: 'Baraat of Areeba Amin & Noorullah Malik',
     date: '22 March 2026',
     time: '6:00 PM',
     location: '62 B Block Khayaban e Amin',
@@ -40,8 +40,10 @@ export default function Home() {
               strokeLinejoin="round"
               className="w-6 h-6"
             >
-              <circle cx="9" cy="12" r="6" />
-              <circle cx="15" cy="12" r="6" />
+              <path d="M9 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+              <path d="M15 17a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+              <path d="M14 15a4 4 0 1 0-8 0a4 4 0 0 0 8 0Z" />
+              <path d="M18 15a4 4 0 1 0-8 0a4 4 0 0 0 8 0Z" />
             </svg>
           </div>
           <div>

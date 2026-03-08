@@ -36,8 +36,8 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           transition={{ delay: 0.2 }}
           className="w-full"
         >
-          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to</span>
-          <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl text-primary mb-6 leading-tight">
+          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to the</span>
+          <h1 className="font-headline text-3xl md:text-4xl lg:text-5xl text-primary mb-6 leading-tight">
             {data.eventName || "Your Event Name"}
           </h1>
         </motion.div>
@@ -62,7 +62,7 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="prose prose-sm max-w-none text-muted-foreground mb-8 line-clamp-3 italic"
+          className="prose prose-sm max-w-none text-muted-foreground mb-8 line-clamp-4 italic"
         >
           {data.description || "Join us for an unforgettable gathering with family and friends."}
         </motion.div>
