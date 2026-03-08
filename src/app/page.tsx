@@ -1,21 +1,19 @@
-
 "use client";
 
 import React, { useState } from 'react';
 import { InvitationForm, EventData } from "@/components/invitation/InvitationForm";
 import { InvitationCard } from "@/components/invitation/InvitationCard";
 import { Toaster } from "@/components/ui/toaster";
-import { Separator } from "@/components/ui/separator";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Home() {
   const [eventData, setEventData] = useState<EventData>({
-    eventName: '',
-    date: '',
-    time: '',
-    location: '',
-    description: '',
+    eventName: 'Sample Event',
+    date: '2024-12-25',
+    time: '18:00',
+    location: '123 Maroon St, Beige City',
+    description: 'Join us for a wonderful evening in a classic setting.',
     contactName: '',
     contactEmail: '',
     tone: 'elegant',
@@ -65,7 +63,7 @@ export default function Home() {
               animate={{ opacity: 1, x: 0 }}
               className="flex items-center gap-2"
             >
-              <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-sm font-medium text-muted-foreground">Live Motion Preview</span>
             </motion.div>
             <div className="flex gap-2">
@@ -99,14 +97,14 @@ export default function Home() {
           background: transparent;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #9393DB33;
+          background: hsl(var(--primary) / 0.2);
           border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #9393DB66;
+          background: hsl(var(--primary) / 0.4);
         }
         .pattern-dots {
-          background-image: radial-gradient(#9393DB 0.5px, transparent 0.5px);
+          background-image: radial-gradient(hsl(var(--primary)) 0.5px, transparent 0.5px);
           background-size: 24px 24px;
         }
       `}</style>
