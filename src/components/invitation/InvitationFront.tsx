@@ -42,7 +42,7 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           transition={{ delay: 0.2 }}
           className="w-full"
         >
-          <span className="text-secondary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to</span>
+          <span className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4 block">You are invited to</span>
           <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl text-primary mb-6 leading-tight">
             {data.eventName || "Your Event Name"}
           </h1>
@@ -55,11 +55,11 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           className="flex flex-wrap justify-center gap-8 mb-8 text-muted-foreground"
         >
           <div className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-secondary" />
+            <Calendar className="w-5 h-5 text-primary" />
             <span className="font-medium">{data.date || "Save the Date"}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-secondary" />
+            <Clock className="w-5 h-5 text-primary" />
             <span className="font-medium">{data.time || "TBA"}</span>
           </div>
         </motion.div>
@@ -82,7 +82,7 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
           <div>
             <span className="text-[10px] uppercase tracking-widest text-muted-foreground block mb-2">Location</span>
             <div className="flex items-start gap-2 text-xs font-medium text-foreground">
-              <MapPin className="w-3.5 h-3.5 mt-0.5 text-secondary shrink-0" />
+              <MapPin className="w-3.5 h-3.5 mt-0.5 text-primary shrink-0" />
               <span>{data.location || "TBA"}</span>
             </div>
           </div>
@@ -91,7 +91,7 @@ export const InvitationFront: React.FC<InvitationFrontProps> = ({ data }) => {
             <div className="space-y-1">
               {rsvpContacts.map((name, i) => (
                 <div key={i} className="flex items-center gap-2 text-[11px] font-medium text-foreground">
-                  <User className="w-3 h-3 text-secondary shrink-0" />
+                  <User className="w-3 h-3 text-primary shrink-0" />
                   <span>{name}</span>
                 </div>
               ))}
